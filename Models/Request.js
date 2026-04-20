@@ -1,0 +1,47 @@
+const mongoose=require('mongoose');
+const RequestSchema=new mongoose.Schema({
+    requester:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:'user',
+        required:true
+    },
+    patientName:{
+        type:String,
+        required:true
+    },
+    bloodGroup:{
+        type:String,
+        enum:['A+','A-','B+','B-','AB+','AB-','O+','O-'],
+        required:true
+    },
+    component:{
+        type:String,
+        enum:['whole','rbc','plasma','platelets'],
+        required:true
+    },
+    unitsNeededInML:{
+        type:Number,
+        required:true
+    },
+    status:{
+        type:String,
+        enum:['pending','approved','fulfilled','rejected'],
+        default:'pending'
+    },
+    createdAt:{
+        type:Date,
+        required:true,
+        default:Date.now
+    },
+    fulfilledAt:{
+        type:Date,
+        required:false
+    },
+    fulfilledBy:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:'user',
+        required:false
+    }
+})
+const RequestModel=mongoose.model('request',RequestSchema);
+module.exports=RequestModel;

@@ -1,0 +1,40 @@
+const mongoose=require('mongoose');
+const DonationSchema=new mongoose.Schema({
+    donor:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:'user',
+        required:true
+    },
+    bloodGroup:{
+        type:String,
+        enum:['A+','A-','B+','B-','AB+','AB-','O+','O-'],
+        required:true
+    },
+    component:{
+        type:String,
+        enum:['whole','rbc','plasma','platelets'],
+        required:true
+    },
+    volumeInML:{
+        type:Number,
+        required:true,
+        default:350
+    },
+    donationDate:{
+        type:Date,
+        required:true,
+        default:Date.now
+    },
+    status:{
+        type:String,
+        enum:['donated','recorded','tested','ready','discarded'],
+        default:'donated'
+    },
+    staff:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:'user',
+        required:false
+    }
+})
+const DonationModel=mongoose.model('donation',DonationSchema);
+module.exports=DonationModel;
